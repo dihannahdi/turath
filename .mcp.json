@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "turath": {
+      "type": "http",
+      "url": "${SAHIFAH_API_BASE:-https://sahifah.online}/mcp",
+      "headers": {
+        "X-Sahifah-Api-Key": "${SAHIFAH_API_KEY}"
+      }
+    }
+  }
+}

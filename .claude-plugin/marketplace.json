@@ -1,0 +1,32 @@
+{
+  "name": "sahifah",
+  "owner": {
+    "name": "Dihan Nahdi",
+    "email": "dihan@plazatech.io",
+    "url": "https://github.com/dihannahdi"
+  },
+  "description": "Sahifah — cited ibaroh (raw passages) from classical Islamic texts (kitab turats) for AI-assisted research.",
+  "plugins": [
+    {
+      "name": "turath",
+      "displayName": "Turath",
+      "source": "./",
+      "description": "Fetch cited ibaroh (passages) from 7,872 classical Islamic books via the Sahifah API — the /turath skill plus a remote MCP server (turath_search, get_ibaroh).",
+      "version": "0.1.0",
+      "author": {
+        "name": "Dihan Nahdi"
+      },
+      "homepage": "https://sahifah.online",
+      "repository": "https://github.com/dihannahdi/turath",
+      "license": "MIT",
+      "keywords": [
+        "fiqh",
+        "islam",
+        "turath",
+        "ibaroh",
+        "citation",
+        "mcp"
+      ]
+    }
+  ]
+}
