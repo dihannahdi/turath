@@ -93,18 +93,31 @@ key to forward from, in order: an `Authorization: Bearer <key>` header, an
 ### Self-hosting the MCP server
 
 The TypeScript source is in `src/` and is what runs behind
-`https://sahifah.online/mcp`. To run your own instance:
+`https://sahifah.online/mcp`. To run your own instance (Node.js 22.12 or newer):
 
 ```sh
 npm install
+cp .env.example .env   # then edit it
 npm run build      # tsc -> dist/
-npm start          # node dist/index.js   (listens on PORT, default 8795)
+npm start          # node dist/index.js   (listens on PORT, default 8799)
 ```
 
 Put a reverse proxy in front for TLS and never expose the raw port publicly.
 See the comments in `src/index.ts` and `ecosystem.config.cjs` (PM2) for the
-deployment shape. Configuration lives in `.env` (see `.env.example`):
-`SAHIFAH_API_BASE` is fixed at startup and never taken from request input.
+deployment shape.
+
+Configuration is read from the environment, or from a `.env` file in the
+directory you start the server from (see `.env.example`). Real environment
+variables win over `.env`, and that includes the `env` block in
+`ecosystem.config.cjs` when running under PM2.
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `PORT` | `8799` | Port to listen on (localhost only). |
+| `MCP_ALLOWED_HOSTS` | none | Comma-separated public hostnames. **Required behind a reverse proxy that preserves the `Host` header**; other hosts get HTTP 403. |
+| `MCP_RATE_LIMIT_PER_MIN` | `120` | Requests per minute per IP on `/mcp`. |
+| `SAHIFAH_API_BASE` | `https://sahifah.online` | Upstream API; fixed at startup, never taken from request input. |
+| `SAHIFAH_API_KEY` | none | Optional single-tenant fallback key. |
 
 ## Underlying HTTP API
 

@@ -10,19 +10,24 @@
  * Linux host, create a dedicated unprivileged user (e.g. `turath`), chown
  * this directory to it, and run PM2 (see ecosystem.config.cjs) under that
  * user — `pm2 start ecosystem.config.cjs` executed as `turath`, not root.
- * Bind to the unprivileged port 8795 (already the default here) so no
+ * Bind to the unprivileged port 8799 (already the default here) so no
  * capability to bind low ports is ever required. Put Apache in front for
- * TLS + the public hostname (see README.md), and never expose 8795 itself
+ * TLS + the public hostname (see README.md), and never expose 8799 itself
  * outside localhost.
  */
 
 import type { IncomingMessage, ServerResponse } from "node:http";
 
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
+import { config as loadEnv } from "dotenv";
 import express, { type NextFunction, type Request, type Response } from "express";
 
 import { extractApiKey } from "./auth.js";
 import { buildServer } from "./server.js";
+
+// Load ./.env if present. Variables already set in the real environment (shell,
+// PM2) take precedence. Must run before any process.env read below.
+loadEnv({ quiet: true });
 
 const PORT = Number(process.env.PORT) || 8799;
 
